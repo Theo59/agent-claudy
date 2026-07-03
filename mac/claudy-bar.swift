@@ -70,6 +70,24 @@ func findNode() -> String? {
 
 let loginPlist = NSString(string: "~/Library/LaunchAgents/com.claudy.agent-claudy.plist").expandingTildeInPath
 
+// ── Update check (GitHub Releases, polled — no auto-install: the DMG isn't
+// notarized, so a fresh manual "clic droit → Ouvrir" is required anyway). ──
+let currentVersion = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.0.0"
+let releasesAPI = URL(string: "https://api.github.com/repos/Theo59/agent-claudy/releases/latest")!
+let releasesPage = "https://github.com/Theo59/agent-claudy/releases/latest"
+
+// true if `a` > `b`, comparing dot-separated numeric components (e.g. "0.10.0" > "0.2.0").
+func isNewer(_ a: String, than b: String) -> Bool {
+    let pa = a.split(separator: ".").map { Int($0) ?? 0 }
+    let pb = b.split(separator: ".").map { Int($0) ?? 0 }
+    for i in 0..<max(pa.count, pb.count) {
+        let x = i < pa.count ? pa[i] : 0
+        let y = i < pb.count ? pb[i] : 0
+        if x != y { return x > y }
+    }
+    return false
+}
+
 final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotificationCenterDelegate {
     let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     let menu = NSMenu()
@@ -79,6 +97,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUs
     var serverProcess: Process? // the node server WE spawned (so we can stop it on quit)
     var prevStates: [String: String] = [:] // previous state per agent (transition detection)
     var seeded = false // 1st scan: record without notifying (no alert for what already exists)
+    var updateTimer: Timer?
+    var latestVersion: String? // set once a newer GitHub release is found
+    var notifiedVersion: String? // so we notify at most once per new version
 
     func applicationDidFinishLaunching(_ note: Notification) {
         menu.delegate = self
@@ -100,7 +121,43 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUs
         timer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
             self?.refresh()
         }
+        checkForUpdates()
+        updateTimer = Timer.scheduledTimer(withTimeInterval: 6 * 3600, repeats: true) { [weak self] _ in
+            self?.checkForUpdates()
+        }
         bootstrap()
+    }
+
+    // Polls the latest GitHub release once at launch, then every 6h. On a newer
+    // version, shows a one-time notification and a menu item linking to it —
+    // no silent auto-install (the DMG isn't notarized, so it wouldn't help anyway).
+    func checkForUpdates() {
+        var req = URLRequest(url: releasesAPI)
+        req.timeoutInterval = 5
+        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        URLSession.shared.dataTask(with: req) { [weak self] data, _, err in
+            guard err == nil, let data = data,
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  var tag = json["tag_name"] as? String else { return }
+            if tag.hasPrefix("v") { tag.removeFirst() }
+            DispatchQueue.main.async {
+                guard let self = self, isNewer(tag, than: currentVersion) else { return }
+                self.latestVersion = tag
+                if self.notifiedVersion != tag {
+                    self.notifiedVersion = tag
+                    self.notifyUpdateAvailable(tag)
+                }
+            }
+        }.resume()
+    }
+
+    func notifyUpdateAvailable(_ version: String) {
+        let content = UNMutableNotificationContent()
+        content.title = "Mise à jour disponible"
+        content.body = "Agent Claudy \(version) est prêt — clique pour la télécharger."
+        content.userInfo = ["update": true]
+        let req = UNNotificationRequest(identifier: "claudy-update-\(version)", content: content, trigger: nil)
+        UNUserNotificationCenter.current().add(req)
     }
 
     // First-launch onboarding so the user isn't left with a bare menu-bar icon:
@@ -309,7 +366,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUs
     // Click on the notification → brings the right session's window to the foreground.
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        if let id = response.notification.request.content.userInfo["id"] as? String,
+        let info = response.notification.request.content.userInfo
+        if info["update"] as? Bool == true {
+            openReleasePage()
+        } else if let id = info["id"] as? String,
            let url = URL(string: "\(baseURL)/api/focus/\(id)") {
             var req = URLRequest(url: url)
             req.httpMethod = "POST"
@@ -346,6 +406,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUs
             action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
+        if let v = latestVersion {
+            addAction(menu, "🆕 Mettre à jour → v\(v)", #selector(openReleasePage))
+        }
         menu.addItem(.separator())
 
         if !connected {
@@ -392,6 +455,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUs
     // ── Actions ───────────────────────────────────────────────────────────
     @objc func openPanel() {
         if let u = URL(string: baseURL) { NSWorkspace.shared.open(u) }
+    }
+    @objc func openReleasePage() {
+        if let u = URL(string: releasesPage) { NSWorkspace.shared.open(u) }
     }
     // Click on an agent row → asks the server to activate its window.
     @objc func focusAgent(_ sender: NSMenuItem) {

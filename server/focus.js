@@ -41,6 +41,7 @@ function classify(chain) {
   if (/Visual Studio Code\.app|\/Code Helper|\/MacOS\/Code\b/i.test(joined)) {
     return { kind: "editor", app: "Visual Studio Code", cli: "code" };
   }
+  if (/Orca\.app|Orca Helper\.app/i.test(joined)) return { kind: "editor", app: "Orca", cli: "orca" };
   const term = chain
     .map((c) => {
       if (/iTerm\.app/i.test(c)) return "iTerm";

@@ -128,6 +128,22 @@ function transcriptPath(cwd, sessionId, cfg) {
   return join(cfg.projectsDir, encodeProjectDir(cwd), `${sessionId}.jsonl`);
 }
 
+// Some entrypoints (e.g. "sdk-ts", used by editors integrating via the Claude
+// Agent SDK such as Zed) never write a `status` heartbeat to the session file
+// — meta.status stays undefined forever, so mapStatus()/isActive() would see
+// these sessions as permanently idle. Fallback: infer "busy" from the main
+// transcript's mtime (same freshness window as subagents, cfg.subFreshMs).
+async function effectiveStatus(meta, nowMs, cfg) {
+  if (meta.status !== undefined) return meta.status;
+  if (!isSafeId(meta.sessionId)) return "idle";
+  try {
+    const { mtimeMs } = await stat(transcriptPath(meta.cwd, meta.sessionId, cfg));
+    return nowMs - mtimeMs <= cfg.subFreshMs ? "busy" : "idle";
+  } catch {
+    return "idle"; // no transcript yet (remote session / custom folder)
+  }
+}
+
 // Current activity of a session, read from the TAIL of the transcript (~64 KB),
 // memoized by mtime (we only re-parse if the file has changed). Returns
 //   { tool, model, mode }  or null
@@ -488,7 +504,8 @@ export function createDiscovery({ onChange } = {}) {
       if (!isAlive(meta.pid)) continue;
       if (cfg.hideSession && meta.sessionId === cfg.hideSession) continue;
       const id = shortId(meta.sessionId);
-      let state = mapStatus(meta.status);
+      const status = await effectiveStatus(meta, nowMs, cfg);
+      let state = mapStatus(status);
 
       // Swarm: we only scan subagents for an ACTIVE session (busy or waiting).
       // A workflow started in the background keeps running while the parent waits
@@ -500,7 +517,7 @@ export function createDiscovery({ onChange } = {}) {
       let activity = null;
       let mode = null;
       let effort = null;
-      if (cfg.subagents && isActive(meta.status)) {
+      if (cfg.subagents && isActive(status)) {
         const gathered = await gatherSwarm(meta.cwd, meta.sessionId, nowMs, cfg);
         swarm = gathered.swarm;
         // In progress first, then finished/failed; we cap the display.
@@ -527,7 +544,7 @@ export function createDiscovery({ onChange } = {}) {
       // (ultracode…): only for an active session. Everything is memoized (by mtime
       // for activity, by size + incremental scan for effort) → nearly free once
       // read. The mode comes from the tail, read at the same time as the activity.
-      if (isActive(meta.status)) {
+      if (isActive(status)) {
         const info = await latestActivity(meta.cwd, meta.sessionId, cfg);
         mode = info?.mode || null;
         activity = info && (info.tool || info.model) ? { tool: info.tool, model: info.model } : null;
