@@ -13,6 +13,7 @@ ROOT="$(cd "$DIR/.." && pwd)"
 APP="$DIR/agent-claudy.app"
 SRC="$DIR/claudy-bar.swift"
 ICON_SVG="$ROOT/media/claudy-icon.svg"
+VERSION="$(node -p "require('$ROOT/package.json').version" 2>/dev/null || echo "0.0.0")"
 
 if ! command -v swiftc >/dev/null 2>&1; then
   echo "✗ swiftc introuvable (installe les Command Line Tools : xcode-select --install)." >&2
@@ -60,8 +61,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST_EOF
   <key>CFBundleIdentifier</key><string>com.claudy.agent-claudy.bar</string>
   <key>CFBundleExecutable</key><string>agent-claudy</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleVersion</key><string>1.0</string>
-  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>CFBundleVersion</key><string>$VERSION</string>
+  <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>LSMinimumSystemVersion</key><string>12.0</string>
   <key>LSUIElement</key><true/>
 $($HAS_ICON && echo '  <key>CFBundleIconFile</key><string>claudy</string>')
