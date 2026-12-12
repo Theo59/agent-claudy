@@ -1,0 +1,267 @@
+{
+  ".githooks/pre-commit": {
+    "mtime": 1782394721.6090605,
+    "ast_hash": "3bc7a53427098bc1babc64a0dabb4c3d",
+    "semantic_hash": "3bc7a53427098bc1babc64a0dabb4c3d"
+  },
+  ".vscode/launch.json": {
+    "mtime": 1782394721.61038,
+    "ast_hash": "dca1c809f2881018886b57a125e12a71",
+    "semantic_hash": "dca1c809f2881018886b57a125e12a71"
+  },
+  "bin/claudy-hook.js": {
+    "mtime": 1782394721.6140811,
+    "ast_hash": "3bafab2d0cbf63022ba830ae0db49e57",
+    "semantic_hash": "3bafab2d0cbf63022ba830ae0db49e57"
+  },
+  "bin/claudy-mute-claude.js": {
+    "mtime": 1782394721.6145046,
+    "ast_hash": "261eeacc171048107d1f609f027be61b",
+    "semantic_hash": "261eeacc171048107d1f609f027be61b"
+  },
+  "bin/claudy-report.js": {
+    "mtime": 1782394721.615544,
+    "ast_hash": "d729560a2940cdc884047cdeced9dbd0",
+    "semantic_hash": "d729560a2940cdc884047cdeced9dbd0"
+  },
+  "data/quotes.json": {
+    "mtime": 1782394721.6159542,
+    "ast_hash": "0169696be0660d31f569341f1a4e1080",
+    "semantic_hash": "0169696be0660d31f569341f1a4e1080"
+  },
+  "hooks/settings.example.json": {
+    "mtime": 1782394721.619991,
+    "ast_hash": "d9edd55778a08cbccb5f814c17a3f56c",
+    "semantic_hash": "d9edd55778a08cbccb5f814c17a3f56c"
+  },
+  "install.sh": {
+    "mtime": 1782401958.8673537,
+    "ast_hash": "f83b319bcdab0ab0673d01ac57cf48b4",
+    "semantic_hash": "f83b319bcdab0ab0673d01ac57cf48b4"
+  },
+  "mac/build-bar.sh": {
+    "mtime": 1782489936.2769256,
+    "ast_hash": "657ba33b122aeaab21c904c536d21977",
+    "semantic_hash": "657ba33b122aeaab21c904c536d21977"
+  },
+  "mac/build-dmg.sh": {
+    "mtime": 1782489936.277103,
+    "ast_hash": "a8671a928c55a49a887896b5f47b955a",
+    "semantic_hash": "a8671a928c55a49a887896b5f47b955a"
+  },
+  "mac/build-float.sh": {
+    "mtime": 1782489936.277265,
+    "ast_hash": "327aee124dc88306ffac424cb652bab9",
+    "semantic_hash": "327aee124dc88306ffac424cb652bab9"
+  },
+  "mac/claudy-bar.swift": {
+    "mtime": 1782489936.2774878,
+    "ast_hash": "d2b74b9792896339c74df42f256567c7",
+    "semantic_hash": "d2b74b9792896339c74df42f256567c7"
+  },
+  "mac/claudy-float.swift": {
+    "mtime": 1782502386.3746612,
+    "ast_hash": "0de3e5aaf3da520718064679b0df5744",
+    "semantic_hash": "0de3e5aaf3da520718064679b0df5744"
+  },
+  "mac/install-login.sh": {
+    "mtime": 1782394721.636679,
+    "ast_hash": "6b3584499fa0465b1cad68aa6468f44c",
+    "semantic_hash": "6b3584499fa0465b1cad68aa6468f44c"
+  },
+  "mac/uninstall-login.sh": {
+    "mtime": 1782394721.6370862,
+    "ast_hash": "2bf8614f3f307e8a9df84250ff27c6b2",
+    "semantic_hash": "2bf8614f3f307e8a9df84250ff27c6b2"
+  },
+  "package.json": {
+    "mtime": 1782231775.4582083,
+    "ast_hash": "ab4cbb3f7513167ef35994fc50e1e592",
+    "semantic_hash": "ab4cbb3f7513167ef35994fc50e1e592"
+  },
+  "public/app.js": {
+    "mtime": 1782428980.579518,
+    "ast_hash": "508f272d48aecdaaaae108816e762577",
+    "semantic_hash": "508f272d48aecdaaaae108816e762577"
+  },
+  "public/claudy.js": {
+    "mtime": 1782428980.5800154,
+    "ast_hash": "813d37bc471f3166b42768b0ca76f43d",
+    "semantic_hash": "813d37bc471f3166b42768b0ca76f43d"
+  },
+  "public/donate.js": {
+    "mtime": 1782486191.0701516,
+    "ast_hash": "3faa34ae6306e183d306fb518febccac",
+    "semantic_hash": "3faa34ae6306e183d306fb518febccac"
+  },
+  "public/donations.json": {
+    "mtime": 1782489936.2778723,
+    "ast_hash": "c37288338f674af1293473ea0cc41203",
+    "semantic_hash": "c37288338f674af1293473ea0cc41203"
+  },
+  "public/settings.js": {
+    "mtime": 1782502386.3750627,
+    "ast_hash": "e3b898ac17bd61a8aff039adb5a09fe4",
+    "semantic_hash": "e3b898ac17bd61a8aff039adb5a09fe4"
+  },
+  "public/vendor/qrcode.js": {
+    "mtime": 1782404241.6761253,
+    "ast_hash": "6e6189e2b177b3d014321edad68fd73c",
+    "semantic_hash": "6e6189e2b177b3d014321edad68fd73c"
+  },
+  "server/config.js": {
+    "mtime": 1782502386.3755875,
+    "ast_hash": "1d66caf32cde06be231754f763a2890e",
+    "semantic_hash": "1d66caf32cde06be231754f763a2890e"
+  },
+  "server/discover.js": {
+    "mtime": 1782580197.2835333,
+    "ast_hash": "da7e9204401841417769389f83f25f2f",
+    "semantic_hash": "da7e9204401841417769389f83f25f2f"
+  },
+  "server/focus.js": {
+    "mtime": 1782394721.641488,
+    "ast_hash": "95f59790882db419a5b0d2058a8e1e2f",
+    "semantic_hash": "95f59790882db419a5b0d2058a8e1e2f"
+  },
+  "server/server.js": {
+    "mtime": 1782394721.6418958,
+    "ast_hash": "3d38ed7a53c312d545503c877e4431b5",
+    "semantic_hash": "3d38ed7a53c312d545503c877e4431b5"
+  },
+  "site/app.js": {
+    "mtime": 1782428980.580926,
+    "ast_hash": "508f272d48aecdaaaae108816e762577",
+    "semantic_hash": "508f272d48aecdaaaae108816e762577"
+  },
+  "site/claudy.js": {
+    "mtime": 1782428980.5811965,
+    "ast_hash": "813d37bc471f3166b42768b0ca76f43d",
+    "semantic_hash": "813d37bc471f3166b42768b0ca76f43d"
+  },
+  "site/demo-feed.js": {
+    "mtime": 1782394721.6437187,
+    "ast_hash": "c4b188a73acfae440de1a1ed0bddc05f",
+    "semantic_hash": "c4b188a73acfae440de1a1ed0bddc05f"
+  },
+  "site/terminal.js": {
+    "mtime": 1782428980.5830317,
+    "ast_hash": "6097d899b976c8ac667862d655481704",
+    "semantic_hash": "6097d899b976c8ac667862d655481704"
+  },
+  ".github/FUNDING.yml": {
+    "mtime": 1782404241.663364,
+    "ast_hash": "21ad2cb36b832ea9af5802344191736a",
+    "semantic_hash": "21ad2cb36b832ea9af5802344191736a"
+  },
+  ".github/workflows/pages.yml": {
+    "mtime": 1782467009.5564134,
+    "ast_hash": "a9abcf3ba47f250086fa0875d6d421c9",
+    "semantic_hash": "a9abcf3ba47f250086fa0875d6d421c9"
+  },
+  "CLAUDE.md": {
+    "mtime": 1782738016.1369457,
+    "ast_hash": "57407aeb525b0ca96b4a626c7a40d4f4",
+    "semantic_hash": "57407aeb525b0ca96b4a626c7a40d4f4"
+  },
+  "DONATIONS.md": {
+    "mtime": 1782489936.2762063,
+    "ast_hash": "1a0cf9598d0d8a6717ad4c9c9d3a9943",
+    "semantic_hash": "1a0cf9598d0d8a6717ad4c9c9d3a9943"
+  },
+  "README.md": {
+    "mtime": 1782489936.2766852,
+    "ast_hash": "e4ff12b96623254b389b021edf251fd8",
+    "semantic_hash": "e4ff12b96623254b389b021edf251fd8"
+  },
+  "docs/brief-site-vitrine.md": {
+    "mtime": 1782394721.6165752,
+    "ast_hash": "8a10745856f5f9b71df4a4b627c8f2d8",
+    "semantic_hash": "8a10745856f5f9b71df4a4b627c8f2d8"
+  },
+  "public/index.html": {
+    "mtime": 1782489936.278048,
+    "ast_hash": "0b9752309bf4e93adcd0bb0656c296ed",
+    "semantic_hash": "0b9752309bf4e93adcd0bb0656c296ed"
+  },
+  "site/demo-app.html": {
+    "mtime": 1782394721.643183,
+    "ast_hash": "7485da30d93998ed0b18604d1ac28836",
+    "semantic_hash": "7485da30d93998ed0b18604d1ac28836"
+  },
+  "site/google211731aac6603165.html": {
+    "mtime": 1782469114.9679618,
+    "ast_hash": "0af266f67c506ceb9df57e4d6aa1eff6",
+    "semantic_hash": "0af266f67c506ceb9df57e4d6aa1eff6"
+  },
+  "site/index.html": {
+    "mtime": 1782489936.2785292,
+    "ast_hash": "931be8ffc4ae9321c6e20e07ca41d86e",
+    "semantic_hash": "931be8ffc4ae9321c6e20e07ca41d86e"
+  },
+  "hooks/image.png": {
+    "mtime": 1782394721.6189678,
+    "ast_hash": "22ecf92bd2921523fa74b362533c0dcb",
+    "semantic_hash": "22ecf92bd2921523fa74b362533c0dcb"
+  },
+  "media/claudy-icon.svg": {
+    "mtime": 1782394721.6374958,
+    "ast_hash": "25448ffde2706e302c782bf8bd398402",
+    "semantic_hash": "25448ffde2706e302c782bf8bd398402"
+  },
+  "media/claudy-preview.png": {
+    "mtime": 1782394721.6376772,
+    "ast_hash": "aa800f9170128f978238aebd9c164f27",
+    "semantic_hash": "aa800f9170128f978238aebd9c164f27"
+  },
+  "media/claudy.svg": {
+    "mtime": 1782394721.637828,
+    "ast_hash": "0802214bb80c20cd9b5de7d39de1edc8",
+    "semantic_hash": "0802214bb80c20cd9b5de7d39de1edc8"
+  },
+  "media/qr/btc.svg": {
+    "mtime": 1782489828.028631,
+    "ast_hash": "2c262702c62e5744f90f5f419b213c47",
+    "semantic_hash": "2c262702c62e5744f90f5f419b213c47"
+  },
+  "media/qr/evm.svg": {
+    "mtime": 1782489828.035,
+    "ast_hash": "2fdd48a7908e34366380b9f03326e499",
+    "semantic_hash": "2fdd48a7908e34366380b9f03326e499"
+  },
+  "media/qr/sol.svg": {
+    "mtime": 1782489828.0380611,
+    "ast_hash": "95d46b54fe1d2a96057b020cf0020736",
+    "semantic_hash": "95d46b54fe1d2a96057b020cf0020736"
+  },
+  "public/face.png": {
+    "mtime": 1782394721.639098,
+    "ast_hash": "aa800f9170128f978238aebd9c164f27",
+    "semantic_hash": "aa800f9170128f978238aebd9c164f27"
+  },
+  "site/face.png": {
+    "mtime": 1782394721.6438205,
+    "ast_hash": "aa800f9170128f978238aebd9c164f27",
+    "semantic_hash": "aa800f9170128f978238aebd9c164f27"
+  },
+  "site/favicon.png": {
+    "mtime": 1782489936.2781973,
+    "ast_hash": "0cf9aba6ec2a105c6e07fed515599992",
+    "semantic_hash": "0cf9aba6ec2a105c6e07fed515599992"
+  },
+  "site/favicon.svg": {
+    "mtime": 1782489936.27833,
+    "ast_hash": "88898433eea3afd09f2292c1fa4c3e6f",
+    "semantic_hash": "88898433eea3afd09f2292c1fa4c3e6f"
+  },
+  "site/og-image.png": {
+    "mtime": 1782468450.9965112,
+    "ast_hash": "b4006a1e5932db5832d3991ebed0f3ed",
+    "semantic_hash": "b4006a1e5932db5832d3991ebed0f3ed"
+  },
+  "site/og-image.svg": {
+    "mtime": 1782468450.9969354,
+    "ast_hash": "1acb00c7bd49e3ec63aa9194ce843151",
+    "semantic_hash": "1acb00c7bd49e3ec63aa9194ce843151"
+  }
+}
